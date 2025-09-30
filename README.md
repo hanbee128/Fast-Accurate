@@ -30,6 +30,22 @@ Look into our [project website](http://graphics.ewha.ac.kr/LLMTAMP/) for more de
     "OPENAI_API_KEY": "YOUR_OPENAI_KEY"
     ```
 
+### Using Local Models (Ollama)
+
+You can also use local models with Ollama instead of OpenAI API:
+
+1. Install Ollama: https://ollama.ai/
+2. Pull the desired model:
+    ```bash
+    ollama pull llama3.1:8b
+    # or
+    ollama pull llama3.1:70b
+    # or
+    ollama pull qwen2.5:72b
+    ```
+3. Start Ollama server (usually runs automatically)
+4. Use local models in your commands (see Usage section below)
+
 
 ## Usage
 The python scripts for experiments are located in the `scripts` directory.
@@ -38,6 +54,8 @@ cd scripts
 ```
 
 ### Running our planner
+
+#### Using OpenAI Models
 To run the **MCTS LLM** planner,
 ```
 python run_subgoal.py --model "gpt-4o" --domain "barman" --subgoal_planner "mcts-llm" --temperature 0.0 --ns 3 4 5 --sizes 2 3 4 5 6 7 8 9 10
@@ -48,6 +66,23 @@ To run the **Symbolic LLM** planner,
  python run_subgoal.py --model "gpt-4o" --domain "barman" --subgoal_planner "symbolic-llm" --temperature 0.0 --planner "seq-opt-fdss-1"  --sizes 2 3 4 5 6 7 8 9 10 --path "path_to_downward"
 ```
 
+#### Using Local Models (Ollama)
+To run the **MCTS LLM** planner with Llama 3.1 8B,
+```
+python run_subgoal.py --model "llama3.1:8b" --domain "barman" --subgoal_planner "mcts-llm" --temperature 0.0 --ns 3 4 5 --sizes 2 3 4 5 6 7 8 9 10
+```
+
+To run the **Chain-of-Thought** planner with local model,
+```
+python run_llm.py --model "llama3.1:8b" --domain "barman" --temperature 0.0 --sizes 2 3 4 5 6 7 8 9 10
+```
+
+Available local models:
+- `llama3.1:8b` - Meta Llama 3.1 8B (recommended for limited hardware)
+- `llama3.1:70b` - Meta Llama 3.1 70B (recommended for high-end hardware)
+- `qwen2.5:72b` - Alibaba Qwen 2.5 72B
+- `mixtral:8x22b` - Mistral Mixtral 8x22B
+
 
 ### Running baselines
 To run the **Fast Downward** planner,
@@ -55,9 +90,14 @@ To run the **Fast Downward** planner,
 python run_fd.py --domain "barman" --planner "seq-opt-fdss-1" --sizes 2 3 4 5 6 7 8 9 10 --path "path_to_downward"
 ```
 
-To run the **Chain-of-Thought** planner,
+To run the **Chain-of-Thought** planner with OpenAI,
 ```
 python run_llm.py --model "gpt-4o" --domain "barman" --temperature 0.0 --sizes 2 3 4 5 6 7 8 9 10
+```
+
+To run the **Chain-of-Thought** planner with local model,
+```
+python run_llm.py --model "llama3.1:8b" --domain "barman" --temperature 0.0 --sizes 2 3 4 5 6 7 8 9 10
 ```
 
 ### Parameter Explanation
